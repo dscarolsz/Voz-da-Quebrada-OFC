@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/style.chatbot.css" />
     <link rel="icon" type="image/png" href="./img/logo-voz-da-quebrada.png" />
   </head>
   <body class="fundo-home">
@@ -131,7 +132,10 @@
       <div class="container">
         <div class="rodape-escuro-base">
           <span>© 2026 - Voz da Quebrada</span>
-          <span>Trabalho final · Grupo Voz da Quebrada - Instituto PROA - Desenvolvimento Front-End.</span>
+          <span
+            >Trabalho final · Grupo Voz da Quebrada - Instituto PROA -
+            Desenvolvimento Front-End.</span
+          >
         </div>
       </div>
     </footer>
@@ -344,7 +348,6 @@
           for (const l of luzes) {
             l.alpha += (l.alvo - l.alpha) * l.velocidade * 6;
             if (Math.abs(l.alvo - l.alpha) < 0.01) {
-              // Sorteia novo estado (acesa ou apagada)
               l.alvo = Math.random() < 0.45 ? 0.14 + Math.random() * 0.28 : 0;
               if (l.alvo > 0 && Math.random() < 0.35) {
                 l.x = 0.08 + Math.random() * 0.84;
@@ -371,5 +374,65 @@
         animar();
       })();
     </script>
+
+    <!-- Container principal do Chatbot -->
+    <div class="chatbot-container">
+      <button
+        id="chatbot-toggle"
+        class="chatbot-toggle"
+        aria-label="Abrir chat"
+      >
+        💬
+      </button>
+
+      <div id="chatbot-window" class="chatbot-window">
+        <div class="chatbot-header">
+          <div class="chatbot-info">
+            <span class="status-dot"></span>
+            <h4>Assistente Virtual</h4>
+          </div>
+          <button
+            id="chatbot-close"
+            class="chatbot-close"
+            aria-label="Fechar chat"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div id="chatbot-messages" class="chatbot-messages">
+          <div class="msg bot">
+            Olá! 👋 Como posso ajudar você hoje? Escolha uma opção abaixo ou
+            digite sua dúvida:
+          </div>
+        </div>
+
+        <div id="chatbot-options" class="chatbot-options">
+          <button class="option-btn" data-question="registrar">
+            Como registrar?
+          </button>
+          <button class="option-btn" data-question="mural">Ver o mural</button>
+          <button class="option-btn" data-question="emergencia">
+            Emergência 190
+          </button>
+          <button type="button" class="option-btn" data-question="ir equipe">
+            Contato e apoio
+          </button>
+        </div>
+
+        <form id="chatbot-form" class="chatbot-form">
+          <input
+            type="text"
+            id="chatbot-input"
+            placeholder="Digite sua mensagem..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/chatbot.js"></script>
   </body>
 </html>

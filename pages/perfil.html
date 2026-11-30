@@ -13,6 +13,7 @@
     />
     <link rel="stylesheet" href="../styles/style.css" />
     <link rel="icon" type="image/png" href="../img/logo-voz-da-quebrada.png" />
+    <link rel="stylesheet" href="../styles/style.chatbot.css" />
   </head>
   <body>
     <header class="topo">
@@ -486,6 +487,67 @@
       })();
     </script>
 
+    <!-- Container principal do Chatbot -->
+    <div class="chatbot-container">
+      <button
+        id="chatbot-toggle"
+        class="chatbot-toggle"
+        aria-label="Abrir chat"
+      >
+        💬
+      </button>
+
+      <div id="chatbot-window" class="chatbot-window">
+        <div class="chatbot-header">
+          <div class="chatbot-info">
+            <span class="status-dot"></span>
+            <h4>Assistente Virtual</h4>
+          </div>
+          <button
+            id="chatbot-close"
+            class="chatbot-close"
+            aria-label="Fechar chat"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div id="chatbot-messages" class="chatbot-messages">
+          <div class="msg bot">
+            Olá! 👋 Como posso ajudar você hoje? Escolha uma opção abaixo ou
+            digite sua dúvida:
+          </div>
+        </div>
+
+        <div id="chatbot-options" class="chatbot-options">
+          <button class="option-btn" data-question="registrar">
+            Como registrar?
+          </button>
+          <button class="option-btn" data-question="mural">Ver o mural</button>
+          <button class="option-btn" data-question="emergencia">
+            Emergência 190
+          </button>
+          <button type="button" class="option-btn" data-question="ir equipe">
+            Contato e apoio
+          </button>
+        </div>
+
+        <form id="chatbot-form" class="chatbot-form">
+          <input
+            type="text"
+            id="chatbot-input"
+            placeholder="Digite sua mensagem..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SCRIPT DO CHATBOT -->
+    <script src="../js/chatbot.js"></script>
+
     <footer class="rodape-escuro" data-raiz="../">
       <div class="container rodape-escuro-grid">
         <div class="rodape-marca-bloco">
@@ -539,7 +601,10 @@
       <div class="container">
         <div class="rodape-escuro-base">
           <span>© 2026 - Voz da Quebrada</span>
-          <span>Trabalho final · Grupo Voz da Quebrada - Instituto PROA - Desenvolvimento em Front-End.</span>
+          <span
+            >Trabalho final · Grupo Voz da Quebrada - Instituto PROA -
+            Desenvolvimento em Front-End.</span
+          >
         </div>
       </div>
     </footer>
