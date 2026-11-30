@@ -1,6 +1,6 @@
 import math
 import random
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter # type: ignore
 
 BASE_PATH = "../img/pagina.inicial.voz.do.bairro.jpeg"
 OUT_PATH = "../img/pagina.inicial.voz.do.bairro.jpeggif"
@@ -8,15 +8,14 @@ OUT_PATH = "../img/pagina.inicial.voz.do.bairro.jpeggif"
 base = Image.open(BASE_PATH).convert("RGBA")
 w, h = base.size
 
-# Opcional: reduzir um pouco se for muito grande para deixar o GIF leve
 if w > 1280:
   ratio = 1280 / w
   base = base.resize((1280, int(h * ratio)), Image.Resampling.LANCZOS)
   w, h = base.size
 
-rng = random.Random(42)  # semente fixa para loop previsível
+rng = random.Random(42)  #fixa para loop previsível
 
-# Cria várias luzes desfocadas espalhadas pela área do morro/cena
+#Cria várias luzes desfocadas espalhadas pela área do morro/cena
 luzes = []
 for _ in range(18):
   luzes.append({
@@ -65,7 +64,7 @@ frames[0].save(
     OUT_PATH,
     save_all=True,
     append_images=frames[1:],
-    duration=80,  # ~12.5 fps
+    duration=80,  #fps
     loop=0,
     optimize=True,
 )

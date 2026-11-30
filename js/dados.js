@@ -64,18 +64,18 @@ const DADOS_INICIAIS = {
       papel: "Designer, Coordenação & Escuta Comunitária",
       bio: "Acompanha ocorrências do mural, organiza mutirões e garante que o registro do morador vire cobrança real.",
       tecnica: "Definição de identidade visual, hierarquia tipográfica, paleta de cores e layout responsivo de telas e cartões do portal.",
-      foto: "",
+      foto: "../img/foto-julia.jpeg",
       instagram: "https://instagram.com/mar.juu",
-      linkedin: ""
+      linkedin: "https://www.linkedin.com/in/julia-barbosa-5b3372211/"
     },
     {
       nome: "Isabelly Silva",
       papel: "Designer, Comunicação, Mural & Mobilização",
       bio: "Ajuda a divulgar os avisos do bairro, organiza o diálogo com os moradores e fortalece a participação comunitária.",
       tecnica: "Desenvolvimento de artes, selos, banners e elementos gráficos alinhados à identidade visual do projeto e da comunidade.",
-      foto: "",
+      foto: "../img/foto-isabelly.jpeg",
       instagram: "",
-      linkedin: ""
+      linkedin: "https://www.linkedin.com/in/isabelly-lohanne-745642243"
     },
     {
       nome: "Ryan da Silva",
