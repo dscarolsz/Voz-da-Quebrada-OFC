@@ -11,6 +11,6 @@ Mural comunitário desenvolvido para conectar moradores, dar visibilidade às oc
 - **Emergência e Acessibilidade:** atalho rápido de emergência (`190`), integração com **VLibras** e widget de acessibilidade.
 
 ## Tecnologias
-- HTML5, CSS3 e JavaScript
+- HTML5, CSS3, JavaScript e Python
 - Layout responsivo (desktop e navegação mobile)
 - Ferramentas de acessibilidade (VLibras e widget de acessibilidade)
