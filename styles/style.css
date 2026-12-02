@@ -38,53 +38,35 @@ body {
   overflow-x: clip;
 }
 
-/* Fundo da página inicial */
+/* Fundo da página inicial: aplicado apenas na seção inicial e rolando com ela */
 body.fundo-home {
-  position: relative;
-  background-color: transparent;
+  background-color: var(--branco);
   background-image: none;
-  isolation: isolate;
 }
 
-body.fundo-home::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+body.fundo-home .secao-inicial {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background-color: #ffffff;
   background-image:
     linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.42) 55%,
-      rgba(255, 255, 255, 0.18) 100%
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.35) 52%,
+      rgba(255, 255, 255, 0.12) 100%
     ),
     url("../img/pagina.inicial.voz.da.quebrada.jpeg");
   background-position: center top, center 72%;
   background-size: 100% 100%, cover;
   background-repeat: no-repeat, no-repeat;
-  pointer-events: none;
-}
-
-@media (max-width: 899px) {
-  body.fundo-home::before {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(255, 255, 255, 0.28) 48%,
-        rgba(255, 255, 255, 0.12) 100%
-      ),
-      url("../img/pagina.inicial.voz.da.quebrada.jpeg");
-    /* Em telas verticais, usa largura total e posiciona a faixa inferior */
-    background-position: center top, center 62%;
-    background-size: 100% 100%, 100% auto;
-  }
+  background-attachment: scroll, scroll;
 }
 
 body.fundo-home .conteudo,
-body.fundo-home .hero,
-body.fundo-home .faixa-status {
+body.fundo-home .secao-inicial .hero,
+body.fundo-home .secao-inicial .faixa-status {
   background: transparent;
 }
 
