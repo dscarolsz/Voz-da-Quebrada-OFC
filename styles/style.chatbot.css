@@ -17,14 +17,16 @@
   font-family: "Nunito Sans", "Inter", sans-serif;
 }
 
-/* Botão Flutuante */
-.chatbot-toggle {
+/* Botão Flutuante + brilho passando igual ao botão de emergência */
+.chatbot-container .chatbot-toggle {
+  position: relative;
+  overflow: hidden;
   width: 58px;
   height: 58px;
   border-radius: 50%;
   background-color: var(--chat-accent);
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 3px solid rgba(0, 0, 0, 0.85);
   font-size: 24px;
   cursor: pointer;
   display: inline-flex;
@@ -36,13 +38,37 @@
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-.chatbot-toggle:hover {
+.chatbot-container .chatbot-toggle > * {
+  position: relative;
+  z-index: 1;
+}
+
+.chatbot-container .chatbot-toggle::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -135%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  transform: skewX(-24deg);
+  pointer-events: none;
+  opacity: 1;
+  animation: brilho-policia-loop 3.2s ease-in-out infinite;
+}
+
+.chatbot-container .chatbot-toggle:hover {
   background-color: var(--chat-accent-hover);
   transform: scale(1.08);
 }
 
 /* Janela do Chat */
-.chatbot-window {
+.chatbot-container .chatbot-window {
   position: absolute;
   bottom: 74px;
   left: 0;
@@ -67,7 +93,7 @@
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.chatbot-window.ativo {
+.chatbot-container .chatbot-window.ativo {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0) scale(1);
@@ -254,6 +280,19 @@
   }
 }
 
+/* Respeito a redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-container .chatbot-toggle::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+body.reduce-motion .chatbot-container .chatbot-toggle::after {
+  animation: none;
+  opacity: 0;
+}
+
 /* Ajuste no mobile */
 @media (max-width: 767px) {
   .chatbot-container {
@@ -263,7 +302,7 @@
     z-index: 100000;
   }
 
-  .chatbot-window {
+  .chatbot-container .chatbot-window {
     bottom: 58px;
     left: 0;
     right: auto;
@@ -277,7 +316,7 @@
     max-height: 200px;
   }
 
-  .chatbot-toggle {
+  .chatbot-container .chatbot-toggle {
     width: 48px;
     height: 48px;
     font-size: 20px;
