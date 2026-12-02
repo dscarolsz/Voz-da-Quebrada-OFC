@@ -120,9 +120,9 @@ const DADOS_INICIAIS = {
     },
     {
       nome: "Kaique Aleixo",
-      nivel: "Patrocinador · Back-End & Infraestrutura",
+      nivel: "Patrocinador Ouro · Back-End & Infraestrutura",
       descricao: "Atua no back-end e apoia a manutenção técnica da plataforma para ajudar a manter o site no ar com estabilidade.",
-      foto: "../img/patrocinador-kaique.jpg"
+      foto: "../img/foto-kaique-aleixo.png"
     }
   ]
 };
