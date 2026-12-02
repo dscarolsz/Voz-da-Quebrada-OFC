@@ -34,7 +34,7 @@ body {
   font-size: clamp(15px, 1vw + 11px, 16px);
   line-height: 1.5;
   color: var(--preto);
-  background: var(--branco);
+  background-color: var(--branco);
   overflow-x: clip;
 }
 
@@ -43,6 +43,7 @@ body.fundo-home {
   position: relative;
   background-color: transparent;
   background-image: none;
+  isolation: isolate;
 }
 
 body.fundo-home::before {
@@ -55,8 +56,8 @@ body.fundo-home::before {
     linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.45) 55%,
-      rgba(255, 255, 255, 0.25) 100%
+      rgba(255, 255, 255, 0.42) 55%,
+      rgba(255, 255, 255, 0.18) 100%
     ),
     url("../img/pagina.inicial.voz.da.quebrada.jpeg");
   background-position: center top, center 72%;
@@ -70,13 +71,14 @@ body.fundo-home::before {
     background-image:
       linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.76) 0%,
-        rgba(255, 255, 255, 0.52) 55%,
-        rgba(255, 255, 255, 0.30) 100%
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.28) 48%,
+        rgba(255, 255, 255, 0.12) 100%
       ),
       url("../img/pagina.inicial.voz.da.quebrada.jpeg");
-    background-position: center top, center bottom;
-    background-size: 100% 100%, cover;
+    /* Em telas verticais, usa largura total e posiciona a faixa inferior */
+    background-position: center top, center 62%;
+    background-size: 100% 100%, 100% auto;
   }
 }
 
@@ -93,6 +95,7 @@ body.fundo-registrar {
   position: relative;
   background-color: #09090b;
   background-image: none;
+  isolation: isolate;
 }
 
 body.fundo-login::before,
@@ -455,8 +458,8 @@ textarea:focus-visible {
 .faixa-status {
   margin-top: auto;
   padding: clamp(24px, 5vw, 48px) clamp(16px, 3vw, 24px) clamp(32px, 6vw, 64px);
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(4px);
   border-top: 1px solid rgba(228, 228, 231, 0.8);
 }
 
