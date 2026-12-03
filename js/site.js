@@ -178,6 +178,7 @@ function abrirModalOcorrencia(id, onAfterSave) {
       ${oc.codigo ? `<span class="selo selo-preto">${esc(oc.codigo)}</span>` : ''}
       <span class="selo">${esc(oc.categoria)}</span>
       <span class="selo ${badgeSituacao(oc.situacao)}">${esc(oc.situacao)}</span>
+      ${oc.contaVerificada && !oc.anonimo ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>` : ''}
     </div>
 
     <h2 class="titulo" style="font-size:24px;">${esc(oc.titulo)}</h2>

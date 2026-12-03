@@ -49,19 +49,31 @@
     </header>
 
     <main class="conteudo container container-estreito secao">
-      <p class="kicker">Novo registro</p>
-      <h1 class="titulo" style="font-size: clamp(32px, 5vw, 44px)">
-        Registrar ocorrência
-      </h1>
-      <p class="subtitulo">
-        Publique com ou sem cadastro. Você recebe um código para acompanhar e
-        atualizar o andamento depois.
-      </p>
+      <div class="registro-cabecalho">
+        <p class="kicker">Novo registro</p>
+        <h1 class="titulo registro-titulo">Registrar ocorrência</h1>
+        <p class="subtitulo">
+          Contas verificadas ajudam a comprovar participação real da comunidade
+          sem expor dados pessoais. Você também recebe um código para acompanhar.
+        </p>
+      </div>
+
+      <div
+        id="status-verificacao-registro"
+        class="form-box"
+        style="
+          margin-top: 16px;
+          padding: 14px 18px;
+          background: #fafafa;
+          border-left: 4px solid var(--vermelho);
+        "
+      ></div>
 
       <form id="form-ocorrencia" onsubmit="salvar(event)" class="form-box">
         <div class="campo-grupo">
-          <label>Título *</label>
+          <label for="titulo">Título *</label>
           <input
+            id="titulo"
             name="titulo"
             required
             placeholder="Ex.: Poste apagado ou buraco na rua"
@@ -70,12 +82,13 @@
 
         <div class="linha-2">
           <div class="campo-grupo">
-            <label>Categoria *</label>
+            <label for="cat">Categoria *</label>
             <select id="cat" name="categoria" required></select>
           </div>
           <div class="campo-grupo">
-            <label>Rua / Localização *</label>
+            <label for="local">Rua / Localização *</label>
             <input
+              id="local"
               name="local"
               required
               placeholder="Ex.: Rua das Flores, 210"
@@ -84,8 +97,9 @@
         </div>
 
         <div class="campo-grupo">
-          <label>Descrição *</label>
+          <label for="descricao">Descrição *</label>
           <textarea
+            id="descricao"
             name="descricao"
             rows="4"
             required
@@ -94,8 +108,13 @@
         </div>
 
         <div class="campo-grupo">
-          <label>Foto (opcional)</label>
-          <input type="file" accept="image/*" onchange="lerFoto(event)" />
+          <label for="foto-input">Foto (opcional)</label>
+          <input
+            id="foto-input"
+            type="file"
+            accept="image/*"
+            onchange="lerFoto(event)"
+          />
           <input type="hidden" id="foto-base64" name="imagem" />
           <img
             id="foto-preview"
@@ -111,7 +130,7 @@
 
         <div class="linha-2">
           <div class="campo-grupo">
-            <label>Seu nome (opcional)</label>
+            <label for="autor">Seu nome no mural (opcional)</label>
             <input id="autor" name="autor" placeholder="Ex.: Ana Carolina" />
           </div>
           <div
@@ -158,7 +177,7 @@
         </h2>
         <p class="subtitulo" style="font-size: 14px">
           Use este código na página de Acompanhamento para atualizar a situação
-          e o decorrer do caso mesmo sem cadastro:
+          e o decorrer do caso:
         </p>
         <div
           style="
@@ -244,6 +263,47 @@
       document.getElementById("cat").innerHTML = CATEGORIAS.map(
         (c) => `<option value="${c}">${c}</option>`,
       ).join("");
+
+      function renderStatusRegistro() {
+        const box = document.getElementById("status-verificacao-registro");
+        const campoAutor = document.getElementById("autor");
+        if (!box) return;
+
+        const logado = getUsuarioLogado();
+        if (logado && logado.verificado) {
+          if (campoAutor && !campoAutor.value) {
+            campoAutor.placeholder = `Ex.: ${logado.nome}`;
+          }
+          box.innerHTML = `
+            <p class="kicker" style="margin-bottom:4px; color:#166534;">Conta verificada ativa</p>
+            <p style="margin:0; font-size:14px; color:#18181b;">
+              Registrando como <strong>${esc(logado.nome)}</strong> (${esc(logado.email)}).
+              Se marcar <em>Publicar anonimamente</em>, seu nome não aparece no mural público, mas o vínculo da conta verificada permanece salvo.
+            </p>
+          `;
+        } else if (logado && !logado.verificado) {
+          box.innerHTML = `
+            <p class="kicker" style="margin-bottom:4px;">Verificação pendente</p>
+            <p style="margin:0 0 10px; font-size:14px; color:#18181b;">
+              Sua conta (<strong>${esc(logado.email)}</strong>) ainda não concluiu a verificação de e-mail.
+            </p>
+            <a href="login.html" class="btn" style="padding:6px 12px; font-size:12px;">Verificar conta agora</a>
+          `;
+        } else {
+          box.innerHTML = `
+            <p class="kicker" style="margin-bottom:4px;">Comprovação da comunidade</p>
+            <p style="margin:0 0 10px; font-size:14px; color:#18181b;">
+              Você pode publicar agora ou <strong>entrar com conta verificada</strong> para reforçar que o registro vem de um morador real.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="login.html" class="btn" style="padding:6px 12px; font-size:12px;">Entrar</a>
+              <a href="cadastro.html" class="btn btn-vermelho" style="padding:6px 12px; font-size:12px;">Criar conta verificada</a>
+            </div>
+          `;
+        }
+      }
+
+      renderStatusRegistro();
       if (window.lucide) lucide.createIcons();
 
       function gerarCodigoUnico(ocorrencias = []) {
@@ -288,6 +348,7 @@
         const db = getBanco();
         const logado = getUsuarioLogado();
         const codigo = gerarCodigoUnico(db.ocorrencias);
+        const verificado = Boolean(logado && logado.verificado);
 
         db.ocorrencias.unshift({
           id: "oc-" + Date.now(),
@@ -297,8 +358,9 @@
           situacao: "Aberta",
           local: fd.get("local").toString().trim(),
           autor: anonimo ? "Anônimo" : nome || logado?.nome || "Vizinho(a)",
-          usuarioId: anonimo ? null : logado?.id || null,
+          usuarioId: logado?.id || null,
           proprioRegistro: !anonimo && Boolean(logado),
+          contaVerificada: verificado,
           anonimo,
           descricao: fd.get("descricao").toString().trim(),
           imagem: fd.get("imagem") || "",

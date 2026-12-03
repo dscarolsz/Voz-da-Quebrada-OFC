@@ -73,21 +73,35 @@
         </div>
       </div>
 
-      <div class="busca-box">
-        <span class="busca-icone"
-          ><i data-lucide="search" class="w-4 h-4"></i
-        ></span>
-        <input
-          id="busca"
-          type="search"
-          oninput="renderMural()"
-          placeholder="Buscar por rua, título ou descrição"
-          class="campo busca-input"
-        />
+      <div class="filtros-barra">
+        <div class="busca-box">
+          <span class="busca-icone"
+            ><i data-lucide="search" class="w-4 h-4"></i
+          ></span>
+          <input
+            id="busca"
+            type="search"
+            oninput="renderMural()"
+            placeholder="Buscar por rua, título ou descrição"
+            class="campo busca-input"
+          />
+        </div>
+
+        <select
+          id="filtro-categoria"
+          aria-label="Filtrar por categoria"
+          onchange="renderMural()"
+          class="filtro-select"
+        ></select>
+
+        <select
+          id="filtro-situacao"
+          aria-label="Filtrar por situação"
+          onchange="renderMural()"
+          class="filtro-select"
+        ></select>
       </div>
 
-      <div id="filtros-cat" class="filtros"></div>
-      <div id="filtros-sit" class="filtros"></div>
       <div id="lista" class="grade-2"></div>
     </main>
 
@@ -238,16 +252,23 @@
     <script src="../js/dados.js"></script>
     <script src="../js/site.js"></script>
     <script>
-      let catAtiva = "Todas";
-      let sitAtiva = "Todas";
+      function popularFiltrosSelect() {
+        const catSelect = document.getElementById("filtro-categoria");
+        const sitSelect = document.getElementById("filtro-situacao");
 
-      function setCat(c) {
-        catAtiva = c;
-        renderMural();
-      }
-      function setSit(s) {
-        sitAtiva = s;
-        renderMural();
+        if (catSelect && !catSelect.options.length) {
+          catSelect.innerHTML = [
+            `<option value="Todas">Todas as categorias</option>`,
+            ...CATEGORIAS.map((c) => `<option value="${c}">${c}</option>`),
+          ].join("");
+        }
+
+        if (sitSelect && !sitSelect.options.length) {
+          sitSelect.innerHTML = [
+            `<option value="Todas">Todas as situações</option>`,
+            ...SITUACOES.map((s) => `<option value="${s}">${s}</option>`),
+          ].join("");
+        }
       }
 
       function fecharModalOcorrencia() {
@@ -268,32 +289,16 @@
       });
 
       function renderMural() {
+        popularFiltrosSelect();
+
         const db = getBanco();
         const q = (document.getElementById("busca")?.value || "")
           .trim()
           .toLowerCase();
-
-        document.getElementById("filtros-cat").innerHTML = [
-          "Todas",
-          ...CATEGORIAS,
-        ]
-          .map(
-            (c) => `
-        <button type="button" onclick="setCat('${c}')" class="chip ${catAtiva === c ? "ativo" : ""}">${c}</button>
-      `,
-          )
-          .join("");
-
-        document.getElementById("filtros-sit").innerHTML = [
-          "Todas",
-          ...SITUACOES,
-        ]
-          .map(
-            (s) => `
-        <button type="button" onclick="setSit('${s}')" class="chip ${sitAtiva === s ? "ativo" : ""}">${s === "Todas" ? "Todas as situações" : s}</button>
-      `,
-          )
-          .join("");
+        const catAtiva =
+          document.getElementById("filtro-categoria")?.value || "Todas";
+        const sitAtiva =
+          document.getElementById("filtro-situacao")?.value || "Todas";
 
         const itens = db.ocorrencias.filter(
           (o) =>
@@ -314,6 +319,11 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
               <span class="selo">${esc(o.categoria)}</span>
               <span class="selo ${o.situacao === "Resolvida" ? "selo-preto" : "selo-vermelho"}">${esc(o.situacao)}</span>
+              ${
+                o.contaVerificada && !o.anonimo
+                  ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>`
+                  : ""
+              }
             </div>
             <h2 class="titulo" style="font-size:20px;"><a href="javascript:void(0)" onclick="abrirModalOcorrencia('${o.id}', renderMural)">${esc(o.titulo)}</a></h2>
             <p class="subtitulo" style="font-size:12px; font-weight:700;">${esc(o.local)}</p>
