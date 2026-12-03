@@ -58,7 +58,7 @@ body.fundo-home .secao-inicial {
       rgba(255, 255, 255, 0.12) 100%
     ),
     url("../img/pagina.inicial.voz.da.quebrada.jpeg");
-  background-position: center top, center 150%;
+  background-position: center top, center 80%;
   background-size: 100% 100%, cover;
   background-repeat: no-repeat, no-repeat;
   background-attachment: scroll, scroll;
