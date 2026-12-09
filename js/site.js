@@ -1,134 +1,50 @@
-const API_BASE = 'http://localhost:5000/api';
-let _dbCache = null;
-let _token = null;
+const CHAVE_BANCO = 'voz_do_bairro_auth_v1';
 
-async function apiGet(path) {
-  const resp = await fetch(API_BASE + path, {
-    headers: _token ? { 'Authorization': 'Bearer ' + _token } : {}
-  });
-  if (!resp.ok) throw new Error('Erro na API: ' + resp.status);
-  return resp.json();
-}
-
-async function apiPost(path, body) {
-  const resp = await fetch(API_BASE + path, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(_token ? { 'Authorization': 'Bearer ' + _token } : {})
-    },
-    body: JSON.stringify(body || {})
-  });
-  if (!resp.ok) {
-    const err = await resp.json().catch(() => ({}));
-    throw new Error(err.erro || 'Erro na API: ' + resp.status);
-  }
-  return resp.json();
-}
-
-async function apiPut(path, body) {
-  const resp = await fetch(API_BASE + path, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(_token ? { 'Authorization': 'Bearer ' + _token } : {})
-    },
-    body: JSON.stringify(body || {})
-  });
-  if (!resp.ok) {
-    const err = await resp.json().catch(() => ({}));
-    throw new Error(err.erro || 'Erro na API: ' + resp.status);
-  }
-  return resp.json();
-}
-
-async function apiDelete(path, body) {
-  const resp = await fetch(API_BASE + path, {
-    method: 'DELETE',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(_token ? { 'Authorization': 'Bearer ' + _token } : {})
-    },
-    body: JSON.stringify(body || {})
-  });
-  if (!resp.ok) {
-    const err = await resp.json().catch(() => ({}));
-    throw new Error(err.erro || 'Erro na API: ' + resp.status);
-  }
-  return resp.json();
-}
-
-function setToken(token) {
-  _token = token;
-  if (token) localStorage.setItem('vq_token', token);
-  else localStorage.removeItem('vq_token');
-}
-
-function getToken() {
-  if (_token) return _token;
-  _token = localStorage.getItem('vq_token') || null;
-  return _token;
-}
-
-async function carregarBanco() {
-  if (_dbCache) return _dbCache;
-  const [ocorrencias, patrocinadores, comercios, eventos, equipe] = await Promise.all([
-    apiGet('/ocorrencias'),
-    apiGet('/patrocinadores'),
-    apiGet('/comercios'),
-    apiGet('/eventos'),
-    apiGet('/equipe')
-  ]);
-  _dbCache = {
-    sessaoUsuarioId: null,
-    usuarios: [],
-    ocorrencias: ocorrencias || [],
-    patrocinadores: patrocinadores || [],
-    comercios: comercios || [],
-    eventosSamba: eventos || [],
-    equipe: equipe || [],
-    acessibilidade: { fontScale: 1, highContrast: false, underlineLinks: false, reduceMotion: false }
-  };
-  return _dbCache;
+function clonarDadosIniciais() {
+  return structuredClone(DADOS_INICIAIS);
 }
 
 function getBanco() {
-  return _dbCache || carregarBanco();
-}
-
-function setBanco(banco) {
-  _dbCache = banco;
-}
-
-async function getUsuarioLogado() {
-  const token = getToken();
-  if (!token) return null;
+  const base = clonarDadosIniciais();
   try {
-    const data = await apiGet('/usuario');
-    return data.usuario || null;
+    const raw = localStorage.getItem(CHAVE_BANCO);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+
+    return {
+      ...base,
+      ...parsed,
+      sessaoUsuarioId: parsed.sessaoUsuarioId ?? null,
+      usuarios: Array.isArray(parsed.usuarios) ? parsed.usuarios : base.usuarios,
+      ocorrencias: Array.isArray(parsed.ocorrencias) ? parsed.ocorrencias : base.ocorrencias,
+      eventosSamba: Array.isArray(parsed.eventosSamba) ? parsed.eventosSamba : base.eventosSamba,
+      comercios: Array.isArray(parsed.comercios) ? parsed.comercios : base.comercios,
+      equipe: Array.isArray(parsed.equipe) ? parsed.equipe : base.equipe,
+      patrocinadores: Array.isArray(parsed.patrocinadores) ? parsed.patrocinadores : base.patrocinadores,
+      acessibilidade: {
+        ...base.acessibilidade,
+        ...(parsed.acessibilidade && typeof parsed.acessibilidade === 'object' ? parsed.acessibilidade : {})
+      }
+    };
   } catch {
-    return null;
+    return base;
   }
 }
 
-async function cadastrarUsuario(nome, bairro, email, senha) {
-  const data = await apiPost('/cadastro', { nome, bairro, email, senha });
-  setToken(data.token);
-  _dbCache = null;
-  return data.usuario;
+function setBanco(banco) {
+  localStorage.setItem(CHAVE_BANCO, JSON.stringify(banco));
 }
 
-async function fazerLogin(email, senha) {
-  const data = await apiPost('/login', { email, senha });
-  setToken(data.token);
-  _dbCache = null;
-  return data.usuario;
+function getUsuarioLogado() {
+  const db = getBanco();
+  if (!db.sessaoUsuarioId) return null;
+  return (db.usuarios || []).find(u => u.id === db.sessaoUsuarioId) || null;
 }
 
-async function sairConta(redirecionarPara = 'login.html') {
-  try { await apiPost('/logout', {}); } catch {}
-  setToken(null);
-  _dbCache = null;
+function sairConta(redirecionarPara = 'login.html') {
+  const db = getBanco();
+  db.sessaoUsuarioId = null;
+  setBanco(db);
   window.location.href = redirecionarPara;
 }
 
@@ -237,15 +153,15 @@ function usuarioPodeExcluirSemCodigo(ocorrencia, logado) {
   return Boolean(mesmoId || mesmoEmail);
 }
 
-async function excluirOcorrencia(idOcorrencia, onAfterDelete) {
-  const db = await getBanco();
+function excluirOcorrencia(idOcorrencia, onAfterDelete) {
+  const db = getBanco();
   const index = db.ocorrencias.findIndex(
     (o) => String(o.id) === String(idOcorrencia),
   );
   if (index === -1) return false;
 
   const ocorrencia = db.ocorrencias[index];
-  const logado = await getUsuarioLogado();
+  const logado = getUsuarioLogado();
 
   if (usuarioPodeExcluirSemCodigo(ocorrencia, logado)) {
     const ok = confirm(
@@ -277,14 +193,8 @@ async function excluirOcorrencia(idOcorrencia, onAfterDelete) {
     }
   }
 
-  try {
-    await apiDelete('/ocorrencias/' + idOcorrencia, { codigo: ocorrencia.codigoExclusao || ocorrencia.codigo });
-  } catch (e) {
-    alert('Não foi possível excluir: ' + e.message);
-    return false;
-  }
-
-  _dbCache = null;
+  db.ocorrencias.splice(index, 1);
+  setBanco(db);
   fecharModalOcorrencia();
 
   if (typeof onAfterDelete === "function") {
@@ -312,9 +222,10 @@ function fecharModalSeClicarFora(event) {
   }
 }
 
-async function abrirModalOcorrencia(id, onAfterSave) {
+function abrirModalOcorrencia(id, onAfterSave) {
   callbackAtualizarModal = typeof onAfterSave === 'function' ? onAfterSave : null;
-  const oc = await apiGet('/ocorrencias/' + id);
+  const db = getBanco();
+  const oc = db.ocorrencias.find(item => item.id === id);
   if (!oc) return;
 
   const modal = document.getElementById('modal-ocorrencia');
@@ -339,7 +250,7 @@ async function abrirModalOcorrencia(id, onAfterSave) {
       ${oc.codigo && oc.anonimo ? `<span class="selo selo-preto">${esc(oc.codigo)}</span>` : ''}
       <span class="selo">${esc(oc.categoria)}</span>
       <span class="selo ${badgeSituacao(oc.situacao)}">${esc(oc.situacao)}</span>
-      ${oc.conta_verificada && !oc.anonimo ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>` : ''}
+      ${oc.contaVerificada && !oc.anonimo ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>` : ''}
     </div>
 
     <h2 class="titulo" style="font-size:24px;">${esc(oc.titulo)}</h2>
@@ -421,23 +332,26 @@ function fecharModalOcorrencia() {
   document.removeEventListener('keydown', escFecharModal);
 }
 
-async function salvarAtualizacaoModal(e, id) {
+function salvarAtualizacaoModal(e, id) {
   e.preventDefault();
+  const db = getBanco();
+  const oc = db.ocorrencias.find(item => item.id === id);
+  if (!oc) return;
+
   const fd = new FormData(e.target);
   const texto = (fd.get('texto') || '').toString().trim();
   if (!texto) return;
 
-  const situacao = fd.get('situacao').toString();
-  const autor = (fd.get('autor') || '').toString().trim();
+  const logado = getUsuarioLogado();
+  oc.situacao = fd.get('situacao').toString();
+  oc.atualizacoes = Array.isArray(oc.atualizacoes) ? oc.atualizacoes : [];
+  oc.atualizacoes.push({
+    autor: (fd.get('autor') || '').toString().trim() || logado?.nome || 'Morador(a)',
+    texto,
+    data: new Date().toLocaleDateString('pt-BR')
+  });
 
-  try {
-    await apiPut('/ocorrencias/' + id, { situacao, texto, autor });
-  } catch (err) {
-    alert('Não foi possível atualizar: ' + err.message);
-    return;
-  }
-
-  _dbCache = null;
+  setBanco(db);
   abrirModalOcorrencia(id, callbackAtualizarModal);
   if (typeof callbackAtualizarModal === 'function') callbackAtualizarModal();
 }
@@ -462,21 +376,24 @@ function renderComentarios(comentarios) {
     .join('');
 }
 
-async function adicionarComentarioModal(e, id) {
+function adicionarComentarioModal(e, id) {
   e.preventDefault();
+  const db = getBanco();
+  const oc = db.ocorrencias.find((item) => item.id === id);
+  if (!oc) return;
+
   const fd = new FormData(e.target);
   const texto = (fd.get('texto') || '').toString().trim();
   if (!texto) return;
-  const autor = (fd.get('autor') || '').toString().trim() || 'Morador(a)';
 
-  try {
-    await apiPost('/ocorrencias/' + id + '/comentarios', { autor, texto });
-  } catch (err) {
-    alert('Não foi possível comentar: ' + err.message);
-    return;
-  }
+  oc.comentarios = Array.isArray(oc.comentarios) ? oc.comentarios : [];
+  oc.comentarios.push({
+    autor: (fd.get('autor') || '').toString().trim() || 'Morador(a)',
+    texto,
+    data: new Date().toLocaleDateString('pt-BR'),
+  });
 
-  _dbCache = null;
+  setBanco(db);
   abrirModalOcorrencia(id, callbackAtualizarModal);
   e.target.reset();
 }

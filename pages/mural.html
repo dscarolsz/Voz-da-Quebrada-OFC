@@ -351,10 +351,10 @@
         renderMural();
       }
 
-      async function renderMural() {
+      function renderMural() {
         popularFiltrosSelect();
 
-        const db = await getBanco();
+        const db = getBanco();
         const q = (document.getElementById("busca")?.value || "")
           .trim()
           .toLowerCase();
@@ -383,7 +383,7 @@
               <span class="selo">${esc(o.categoria)}</span>
               <span class="selo ${o.situacao === "Resolvida" ? "selo-preto" : "selo-vermelho"}">${esc(o.situacao)}</span>
               ${
-                o.conta_verificada && !o.anonimo
+                o.contaVerificada && !o.anonimo
                   ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>`
                   : ""
               }
