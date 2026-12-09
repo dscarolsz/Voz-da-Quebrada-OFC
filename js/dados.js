@@ -85,24 +85,6 @@ const DADOS_INICIAIS = {
       foto: "../img/foto-ryan.jpeg",
       instagram: "https://instagram.com/ryanzin_zs18",
       linkedin: "https://www.linkedin.com/in/ryan-da-silva-brito-565114261/"
-    },
-    {
-      nome: "Marco Aurélio",
-      papel: "Scrum-Master, Parcerias Locais & Acompanhamento",
-      bio: "Acompanha o andamento das demandas no mural e ajuda a conectar o projeto com iniciativas e apoios do bairro.",
-      tecnica: "Organização dos dados de comércios parceiros e patrocinadores, além do acompanhamento de indicadores e status das demandas.",
-      foto: "../img/foto-marco-aurelio.png",
-      instagram: "",
-      linkedin: "https://www.linkedin.com/in/marco-aur%C3%A9lio-oliveira-alves-/"
-    },
-    {
-      nome: "Paula Oliveira",
-      papel: "P.O, Apoio aos Moradores & Cuidado Comunitário",
-      bio: "Auxilia os moradores no registro claro das ocorrências e cuida da escuta ativa de quem precisa de ajuda no dia a dia.",
-      tecnica: "Validação de usabilidade no fluxo de registro de ocorrências, padronização de relatos e acessibilidade no suporte aos usuários.",
-      foto: "../img/foto-paula.jpeg",
-      instagram: "https://www.instagram.com/violtxsy/",
-      linkedin: "https://www.linkedin.com/in/paula-oliveira-81873128a/"
     }
   ],
   patrocinadores: [
@@ -120,8 +102,8 @@ const DADOS_INICIAIS = {
     },
     {
       nome: "Kaique Aleixo",
-      nivel: "Patrocinador Ouro · Back-End & Infraestrutura",
-      descricao: "Atua no back-end e apoia a manutenção técnica da plataforma para ajudar a manter o site no ar com estabilidade.",
+      nivel: "Patrocinador Ouro",
+      descricao: "Patrocinador Ouro e ajuda a manter o site no ar.",
       foto: "../img/foto-kaique-aleixo.png"
     }
   ]

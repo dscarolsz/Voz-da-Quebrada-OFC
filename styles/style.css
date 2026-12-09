@@ -46,22 +46,40 @@ body.fundo-home {
 
 body.fundo-home .secao-inicial {
   position: relative;
-  flex: 1;
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
   background-image:
     linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.35) 52%,
-      rgba(255, 255, 255, 0.12) 100%
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.55) 45%,
+      rgba(255, 255, 255, 0.25) 100%
     ),
     url("../img/pagina.inicial.voz.da.quebrada.jpeg");
-  background-position: center top, center 80%;
-  background-size: 100% 100%, cover;
+  background-position: center bottom, center bottom;
+  background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
   background-attachment: scroll, scroll;
+  min-height: 70vh;
+  width: 100%;
+}
+
+/* Garante que a imagem de fundo mostre as casas/favela corretamente em celulares */
+@media (max-width: 767px) {
+  body.fundo-home .secao-inicial {
+    background-position: center bottom, center bottom;
+    background-size: cover, cover;
+    min-height: 65vh;
+  }
+}
+
+@media (max-width: 480px) {
+  body.fundo-home .secao-inicial {
+    background-position: center bottom, center bottom;
+    background-size: cover, cover;
+    min-height: 60vh;
+  }
 }
 
 body.fundo-home .conteudo,
@@ -744,6 +762,34 @@ textarea {
   font-weight: 700;
   background: var(--cinza-fundo);
   border-top: 1px solid var(--cinza-borda);
+}
+
+.card-rodape-acoes {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-excluir-card {
+  background: transparent;
+  border: 1px solid #d4d4d8;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: var(--fonte-texto);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cinza-texto);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-excluir-card:hover {
+  background: #fef2f2;
+  border-color: var(--vermelho-escuro);
+  color: var(--vermelho-escuro);
 }
 
 .selo {

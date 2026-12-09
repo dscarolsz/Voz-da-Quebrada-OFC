@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registrar ocorrência — Voz da Quebrada</title>
+    <title>Registrar Ocorrência — Voz da Quebrada</title>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,10 +12,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles/style.css" />
-    <link rel="stylesheet" href="../styles/style.chatbot.css" />
     <link rel="icon" type="image/png" href="../img/logo.simples.voz.da.quebrada.png" />
+    <link rel="stylesheet" href="../styles/style.chatbot.css" />
   </head>
-  <body class="fundo-registrar">
+  <body>
     <header class="topo">
       <div class="container topo-inner">
         <a
@@ -41,204 +41,175 @@
 
         <div class="acoes">
           <a href="login.html" class="btn">Entrar</a>
-          <a href="registrar.html" class="btn btn-vermelho ativo"
+          <a href="registrar.html" class="btn btn-vermelho"
             >Registrar Ocorrência</a
           >
         </div>
       </div>
     </header>
 
-    <main class="conteudo container container-estreito secao">
-      <div class="registro-cabecalho">
-        <p class="kicker">Novo registro</p>
-        <h1 class="titulo registro-titulo">Registrar ocorrência</h1>
-        <p class="subtitulo">
-          Contas verificadas ajudam a comprovar participação real da comunidade
-          sem expor dados pessoais. Você também recebe um código para acompanhar.
-        </p>
+    <main class="conteudo container secao">
+      <div class="secao-topo">
+        <div>
+          <p class="kicker">Nova ocorrência</p>
+          <h1 class="titulo" style="font-size: clamp(28px, 5vw, 40px)">
+            Registrar ocorrência
+          </h1>
+          <p class="subtitulo">
+            Conte o que está acontecendo no seu bairro. Você pode registrar com
+            ou sem cadastro.
+          </p>
+        </div>
+
+        <div class="secao-acoes">
+          <a href="../index.html" class="btn">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Voltar ao início</span>
+          </a>
+        </div>
       </div>
 
-      <div
-        id="status-verificacao-registro"
-        class="form-box"
-        style="
-          margin-top: 16px;
-          padding: 14px 18px;
-          background: #fafafa;
-          border-left: 4px solid var(--vermelho);
-        "
-      ></div>
-
-      <form id="form-ocorrencia" onsubmit="salvar(event)" class="form-box">
+      <form onsubmit="registrarOcorrencia(event)" class="form-box">
         <div class="campo-grupo">
-          <label for="titulo">Título *</label>
+          <label>Título da ocorrência *</label>
           <input
-            id="titulo"
             name="titulo"
             required
-            placeholder="Ex.: Poste apagado ou buraco na rua"
+            placeholder="Ex.: Iluminação apagada na Rua das Flores"
           />
         </div>
 
-        <div class="linha-2">
-          <div class="campo-grupo">
-            <label for="cat">Categoria *</label>
-            <select id="cat" name="categoria" required></select>
-          </div>
-          <div class="campo-grupo">
-            <label for="local">Rua / Localização *</label>
-            <input
-              id="local"
-              name="local"
-              required
-              placeholder="Ex.: Rua das Flores, 210"
-            />
-          </div>
+        <div class="campo-grupo">
+          <label>Categoria *</label>
+          <select name="categoria" required>
+            <option value="">Escolha uma categoria</option>
+            <option value="Segurança">Segurança</option>
+            <option value="Infraestrutura">Infraestrutura</option>
+            <option value="Iluminação">Iluminação</option>
+            <option value="Limpeza">Limpeza</option>
+            <option value="Enchentes">Enchentes</option>
+            <option value="Animais">Animais</option>
+            <option value="Outro">Outro</option>
+          </select>
         </div>
 
         <div class="campo-grupo">
-          <label for="descricao">Descrição *</label>
+          <label>Local / Rua *</label>
+          <input name="local" required placeholder="Ex.: Rua das Flores, 120" />
+        </div>
+
+        <div class="campo-grupo">
+          <label>Descrição *</label>
           <textarea
-            id="descricao"
             name="descricao"
             rows="4"
             required
-            placeholder="Conte o que está acontecendo..."
+            placeholder="Descreva detalhadamente o que está acontecendo..."
           ></textarea>
         </div>
 
         <div class="campo-grupo">
-          <label for="foto-input">Foto (opcional)</label>
+          <label>Foto ou vídeo (opcional)</label>
+          <input name="imagem" type="text" placeholder="Link da imagem ou cole o endereço..." />
+        </div>
+
+        <div class="campo-grupo" style="display:flex; align-items:center; gap:10px;">
           <input
-            id="foto-input"
-            type="file"
-            accept="image/*"
-            onchange="lerFoto(event)"
+            type="checkbox"
+            name="anonimo"
+            id="anonimo"
+            value="1"
           />
-          <input type="hidden" id="foto-base64" name="imagem" />
-          <img
-            id="foto-preview"
-            style="
-              display: none;
-              max-height: 180px;
-              margin-top: 10px;
-              border: 1px solid #d4d4d8;
-            "
-            alt="Prévia"
-          />
+          <label for="anonimo" style="margin:0; font-weight:800; text-transform:none; font-size:14px;">
+            Registrar como anônimo (receberá um código para acompanhar)
+          </label>
         </div>
 
-        <div class="linha-2">
-          <div class="campo-grupo">
-            <label for="autor">Seu nome no mural (opcional)</label>
-            <input id="autor" name="autor" placeholder="Ex.: Ana Carolina" />
-          </div>
-          <div
-            class="campo-grupo"
-            style="display: flex; align-items: flex-end; padding-bottom: 8px"
-          >
-            <label
-              style="
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                text-transform: none;
-                cursor: pointer;
-              "
-            >
-              <input
-                type="checkbox"
-                name="anonimo"
-                onchange="
-                  document.getElementById('autor').disabled = this.checked
-                "
-              />
-              <span>Publicar anonimamente</span>
-            </label>
-          </div>
-        </div>
+        <p id="msg-registro" class="sucesso-msg" style="display:none; margin-top:12px;">
+          Ocorrência registrada com sucesso!
+        </p>
 
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
-          <button type="submit" class="btn btn-vermelho">
-            Publicar no mural
-          </button>
-          <a href="mural.html" class="btn">Voltar ao mural</a>
-        </div>
+        <button type="submit" class="btn btn-vermelho btn-cheio">
+          Registrar ocorrência
+        </button>
       </form>
 
-      <div
-        id="confirmacao-codigo"
-        class="form-box"
-        style="display: none; margin-top: 20px"
-      >
-        <p class="kicker">Ocorrência publicada</p>
-        <h2 class="titulo" style="font-size: 24px">
-          Guarde seu código de acompanhamento
-        </h2>
-        <p class="subtitulo" style="font-size: 14px">
-          Use este código na página de Acompanhamento para atualizar a situação
-          e o decorrer do caso:
+      <div class="form-box" style="margin-top:24px; text-align:center;">
+        <p class="subtitulo" style="font-size:14px;">
+          Já tem cadastro? <a href="login.html" style="color:var(--vermelho); font-weight:800;">Faça login</a> para acompanhar suas ocorrências na conta.
         </p>
-        <div
-          style="
-            margin: 16px 0;
-            padding: 14px 18px;
-            background: #fafafa;
-            border: 1px solid #d4d4d8;
-            border-left: 4px solid var(--vermelho);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-          "
-        >
-          <span
-            id="codigo-gerado-texto"
-            style="
-              font-family: var(--fonte-titulo);
-              font-size: 26px;
-              font-weight: 800;
-              letter-spacing: 0.06em;
-              color: var(--preto);
-            "
-          ></span>
-          <button
-            type="button"
-            onclick="copiarCodigoGerado()"
-            class="btn"
-            style="padding: 8px 14px; font-size: 12px"
-          >
-            Copiar código
-          </button>
-        </div>
-        <p
-          id="msg-copiado"
-          class="sucesso-msg"
-          style="display: none; margin-top: 0; margin-bottom: 12px"
-        >
-          Código copiado!
-        </p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap">
-          <a
-            id="link-acompanhar-codigo"
-            href="perfil.html"
-            class="btn btn-vermelho"
-            >Atualizar andamento agora</a
-          >
-          <a href="mural.html" class="btn">Ver no mural</a>
-        </div>
       </div>
     </main>
 
+    <footer class="rodape-escuro" data-raiz="../">
+      <div class="container rodape-escuro-grid">
+        <div class="rodape-marca-bloco">
+          <a href="../index.html" class="rodape-marca-topo">
+            <img
+              src="../img/logo.simples.voz.da.quebrada.png"
+              alt="Logo Voz da Quebrada"
+              class="rodape-logo-img"
+            />
+            <span class="rodape-marca-nome">Voz da Quebrada</span>
+          </a>
+          <p class="rodape-marca-frase">
+            O mural de notícias e ocorrências do seu bairro.
+          </p>
+        </div>
+
+        <div class="rodape-coluna">
+          <h3>Navegação</h3>
+          <ul class="rodape-links">
+            <li><a href="mural.html">Mural</a></li>
+            <li><a href="eventos.html">Eventos &amp; Divulgação</a></li>
+            <li><a href="perfil.html">Acompanhamento</a></li>
+            <li><a href="equipe.html">Sobre nós</a></li>
+            <li><a href="patrocinadores.html">Apoio</a></li>
+          </ul>
+        </div>
+
+        <div class="rodape-coluna">
+          <h3>Contato</h3>
+          <ul class="rodape-contato-lista">
+            <li>
+              <a href="mailto:contato@vozdaquebrada.com">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>contato@vozdaquebrada.com</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com/voz.daquebrada_"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>@voz.daquebrada_</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="rodape-escuro-base">
+          <span>© 2026 - Voz da Quebrada</span>
+          <span
+            >Trabalho final · Grupo Voz da Quebrada - Instituto PROA -
+            Desenvolvimento Front-End.</span
+          >
+        </div>
+      </div>
+    </footer>
+
     <nav class="nav-mobile" aria-label="Atalhos inferiores">
-      <a href="mural.html"
+      <a href="mural.html" class="ativo"
         ><i data-lucide="clipboard-list"></i><span>Mural</span></a
       >
       <a href="eventos.html"
         ><i data-lucide="calendar"></i><span>Eventos</span></a
       >
-      <a href="registrar.html" class="ativo"
+      <a href="registrar.html"
         ><span class="btn-mais"><i data-lucide="plus"></i></span
         ><span>Registrar</span></a
       >
@@ -247,6 +218,63 @@
         ><i data-lucide="heart"></i><span>Apoio</span></a
       >
     </nav>
+
+    <div
+      id="modal-ocorrencia"
+      onclick="fecharModalSeClicarFora(event)"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 16px;
+        overflow-y: auto;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        id="modal-ocorrencia-box"
+        style="
+          position: relative;
+          background: #fff;
+          color: #09090b;
+          border: 2px solid #09090b;
+          max-width: 672px;
+          width: 100%;
+          padding: 36px 24px 24px;
+          margin: 32px auto;
+        "
+      >
+        <button
+          type="button"
+          onclick="fecharModalOcorrencia()"
+          aria-label="Fechar ocorrência"
+          style="
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1;
+            color: #09090b;
+            background: #fff;
+            border: 1px solid #09090b;
+            border-radius: 3px;
+            cursor: pointer;
+          "
+        >
+          &times;
+        </button>
+        <div id="modal-ocorrencia-conteudo"></div>
+      </div>
+    </div>
 
     <div vw class="enabled">
       <div vw-access-button class="active"></div>
@@ -260,124 +288,229 @@
     <script src="../js/dados.js"></script>
     <script src="../js/site.js"></script>
     <script>
-      document.getElementById("cat").innerHTML = CATEGORIAS.map(
-        (c) => `<option value="${c}">${c}</option>`,
-      ).join("");
+      function popularFiltrosSelect() {
+        const catSelect = document.getElementById("filtro-categoria");
+        const sitSelect = document.getElementById("filtro-situacao");
 
-      function renderStatusRegistro() {
-        const box = document.getElementById("status-verificacao-registro");
-        const campoAutor = document.getElementById("autor");
-        if (!box) return;
+        if (catSelect && !catSelect.options.length) {
+          catSelect.innerHTML = [
+            `<option value="Todas">Todas as categorias</option>`,
+            ...CATEGORIAS.map((c) => `<option value="${c}">${c}</option>`),
+          ].join("");
+        }
 
-        const logado = getUsuarioLogado();
-        if (logado && logado.verificado) {
-          if (campoAutor && !campoAutor.value) {
-            campoAutor.placeholder = `Ex.: ${logado.nome}`;
-          }
-          box.innerHTML = `
-            <p class="kicker" style="margin-bottom:4px; color:#166534;">Conta verificada ativa</p>
-            <p style="margin:0; font-size:14px; color:#18181b;">
-              Registrando como <strong>${esc(logado.nome)}</strong> (${esc(logado.email)}).
-              Se marcar <em>Publicar anonimamente</em>, seu nome não aparece no mural público, mas o vínculo da conta verificada permanece salvo.
-            </p>
-          `;
-        } else if (logado && !logado.verificado) {
-          box.innerHTML = `
-            <p class="kicker" style="margin-bottom:4px;">Verificação pendente</p>
-            <p style="margin:0 0 10px; font-size:14px; color:#18181b;">
-              Sua conta (<strong>${esc(logado.email)}</strong>) ainda não concluiu a verificação de e-mail.
-            </p>
-            <a href="login.html" class="btn" style="padding:6px 12px; font-size:12px;">Verificar conta agora</a>
-          `;
-        } else {
-          box.innerHTML = `
-            <p class="kicker" style="margin-bottom:4px;">Comprovação da comunidade</p>
-            <p style="margin:0 0 10px; font-size:14px; color:#18181b;">
-              Você pode publicar agora ou <strong>entrar com conta verificada</strong> para reforçar que o registro vem de um morador real.
-            </p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="login.html" class="btn" style="padding:6px 12px; font-size:12px;">Entrar</a>
-              <a href="cadastro.html" class="btn btn-vermelho" style="padding:6px 12px; font-size:12px;">Criar conta verificada</a>
-            </div>
-          `;
+        if (sitSelect && !sitSelect.options.length) {
+          sitSelect.innerHTML = [
+            `<option value="Todas">Todas as situações</option>`,
+            ...SITUACOES.map((s) => `<option value="${s}">${s}</option>`),
+          ].join("");
         }
       }
 
-      renderStatusRegistro();
-      if (window.lucide) lucide.createIcons();
+      function fecharModalOcorrencia() {
+        const modal = document.getElementById("modal-ocorrencia");
+        if (modal) modal.style.display = "none";
+      }
 
-      function gerarCodigoUnico(ocorrencias = []) {
-        const existentes = new Set(
-          ocorrencias.map((o) => String(o.codigo || "").toUpperCase()),
+      function fecharModalSeClicarFora(event) {
+        if (event.target && event.target.id === "modal-ocorrencia") {
+          fecharModalOcorrencia();
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          fecharModalOcorrencia();
+        }
+      });
+
+      function usuarioPodeExcluirSemCodigo(ocorrencia, logado) {
+        if (!logado) return false;
+
+        const mesmoId =
+          ocorrencia.usuarioId &&
+          logado.id &&
+          String(ocorrencia.usuarioId) === String(logado.id);
+
+        const mesmoEmail =
+          ocorrencia.autorEmail &&
+          logado.email &&
+          String(ocorrencia.autorEmail).toLowerCase() ===
+            String(logado.email).toLowerCase();
+
+        return Boolean(mesmoId || mesmoEmail);
+      }
+
+      function excluirOcorrencia(idOcorrencia) {
+        const db = getBanco();
+        const index = db.ocorrencias.findIndex(
+          (o) => String(o.id) === String(idOcorrencia),
         );
-        let codigo = "";
-        do {
-          const numero = Math.floor(1000 + Math.random() * 9000);
-          codigo = `VB-${numero}`;
-        } while (existentes.has(codigo));
-        return codigo;
+        if (index === -1) return;
+
+        const ocorrencia = db.ocorrencias[index];
+        const logado =
+          typeof getUsuarioLogado === "function" ? getUsuarioLogado() : null;
+
+        if (usuarioPodeExcluirSemCodigo(ocorrencia, logado)) {
+          const ok = confirm(
+            `Deseja excluir a ocorrência "${ocorrencia.titulo}"?`,
+          );
+          if (!ok) return;
+        } else {
+          const codigoEsperado = String(
+            ocorrencia.codigoExclusao || ocorrencia.codigo || "",
+          )
+            .trim()
+            .toUpperCase();
+
+          if (!codigoEsperado) {
+            alert(
+              "Esta ocorrência não possui código de exclusão. Faça login na conta autora para tentar excluir.",
+            );
+            return;
+          }
+
+          const codigoDigitado = prompt(
+            "Para excluir esta ocorrência, digite o código (ex.: VB-1234):",
+          );
+          if (codigoDigitado === null) return;
+
+          if (codigoDigitado.trim().toUpperCase() !== codigoEsperado) {
+            alert("Código incorreto. A ocorrência não foi excluída.");
+            return;
+          }
+        }
+
+        db.ocorrencias.splice(index, 1);
+        setBanco(db);
+        renderMural();
       }
 
-      function lerFoto(e) {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          document.getElementById("foto-base64").value = r.result;
-          const img = document.getElementById("foto-preview");
-          img.src = r.result;
-          img.style.display = "block";
-        };
-        r.readAsDataURL(f);
+      function renderMural() {
+        popularFiltrosSelect();
+
+        const db = getBanco();
+        const q = (document.getElementById("busca")?.value || "")
+          .trim()
+          .toLowerCase();
+        const catAtiva =
+          document.getElementById("filtro-categoria")?.value || "Todas";
+        const sitAtiva =
+          document.getElementById("filtro-situacao")?.value || "Todas";
+
+        const itens = db.ocorrencias.filter(
+          (o) =>
+            (catAtiva === "Todas" || o.categoria === catAtiva) &&
+            (sitAtiva === "Todas" || o.situacao === sitAtiva) &&
+            (!q ||
+              o.titulo.toLowerCase().includes(q) ||
+              o.local.toLowerCase().includes(q) ||
+              o.descricao.toLowerCase().includes(q)),
+        );
+
+        document.getElementById("lista").innerHTML = itens.length
+          ? itens
+              .map(
+                (o) => `
+        <article class="card">
+          <div class="card-corpo">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <span class="selo">${esc(o.categoria)}</span>
+              <span class="selo ${o.situacao === "Resolvida" ? "selo-preto" : "selo-vermelho"}">${esc(o.situacao)}</span>
+              ${
+                o.contaVerificada && !o.anonimo
+                  ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>`
+                  : ""
+              }
+            </div>
+            <h2 class="titulo" style="font-size:20px;"><a href="javascript:void(0)" onclick="abrirModalOcorrencia('${o.id}', renderMural)">${esc(o.titulo)}</a></h2>
+            <p class="subtitulo" style="font-size:12px; font-weight:700;">${esc(o.local)}</p>
+            <p class="subtitulo" style="font-size:14px;">${esc(o.descricao)}</p>
+          </div>
+          <div class="card-rodape">
+            <span>${o.atualizacoes.length} atualizações</span>
+            <div class="card-rodape-acoes">
+              <a href="javascript:void(0)" onclick="abrirModalOcorrencia('${o.id}', renderMural)" style="color:var(--vermelho-escuro);">Ver e atualizar</a>
+              <button
+                type="button"
+                onclick="excluirOcorrencia('${o.id}')"
+                class="btn-excluir-card"
+              >
+                Excluir
+              </button>
+            </div>
+          </div>
+        </article>
+      `,
+              )
+              .join("")
+          : `<div class="form-box" style="grid-column:1/-1; text-align:center;">Nenhuma ocorrência encontrada.</div>`;
+
+        if (window.lucide) lucide.createIcons();
       }
 
-      function copiarCodigoGerado() {
-        const texto =
-          document.getElementById("codigo-gerado-texto")?.textContent || "";
-        if (!texto) return;
-        navigator.clipboard?.writeText(texto).catch(() => {});
-        const msg = document.getElementById("msg-copiado");
-        if (msg) msg.style.display = "block";
+      function gerarCodigo() {
+        return 'VB-' + Math.floor(1000 + Math.random() * 9000);
       }
 
-      function salvar(e) {
+      async function registrarOcorrencia(e) {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const anonimo = fd.get("anonimo") === "on";
-        const nome = (fd.get("autor") || "").toString().trim();
-        const db = getBanco();
-        const logado = getUsuarioLogado();
-        const codigo = gerarCodigoUnico(db.ocorrencias);
-        const verificado = Boolean(logado && logado.verificado);
+        const usuario = await getUsuarioLogado();
+        const anonimo = fd.get('anonimo') === '1';
 
-        db.ocorrencias.unshift({
-          id: "oc-" + Date.now(),
-          codigo,
-          titulo: fd.get("titulo").toString().trim(),
-          categoria: fd.get("categoria").toString(),
-          situacao: "Aberta",
-          local: fd.get("local").toString().trim(),
-          autor: anonimo ? "Anônimo" : nome || logado?.nome || "Vizinho(a)",
-          usuarioId: logado?.id || null,
-          proprioRegistro: !anonimo && Boolean(logado),
-          contaVerificada: verificado,
-          anonimo,
-          descricao: fd.get("descricao").toString().trim(),
-          imagem: fd.get("imagem") || "",
+        const nova = {
+          id: 'oc-' + Date.now(),
+          titulo: (fd.get('titulo') || '').toString().trim(),
+          categoria: (fd.get('categoria') || '').toString().trim(),
+          local: (fd.get('local') || '').toString().trim(),
+          descricao: (fd.get('descricao') || '').toString().trim(),
+          imagem: (fd.get('imagem') || '').toString().trim() || '',
+          anonimo: Boolean(anonimo),
+          situacao: 'Aberta',
           atualizacoes: [],
-        });
+          comentarios: [],
+          dataCriacao: new Date().toLocaleDateString('pt-BR'),
+        };
 
+        if (usuario) {
+          nova.usuarioId = usuario.id;
+          nova.autorEmail = usuario.email;
+          nova.autor = usuario.nome;
+          nova.contaVerificada = true;
+        } else if (anonimo) {
+          nova.codigo = gerarCodigo();
+          nova.codigoExclusao = nova.codigo;
+        } else {
+          alert('Para registrar sem cadastro, marque a opção "Registrar como anônimo" ou faça login.');
+          return;
+        }
+
+        db.ocorrencias = Array.isArray(db.ocorrencias) ? db.ocorrencias : [];
+        db.ocorrencias.push(nova);
         setBanco(db);
 
-        document.getElementById("codigo-gerado-texto").textContent = codigo;
-        document.getElementById("link-acompanhar-codigo").href =
-          `perfil.html?codigo=${encodeURIComponent(codigo)}`;
-        document.getElementById("confirmacao-codigo").style.display = "block";
-        e.target.style.display = "none";
-        document
-          .getElementById("confirmacao-codigo")
-          .scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const msg = document.getElementById('msg-registro');
+        if (msg) msg.style.display = 'block';
+
+        if (anonimo && nova.codigo) {
+          setTimeout(() => {
+            alert('Ocorrência registrada com código: ' + nova.codigo + '\nGuarde esse código para acompanhar e atualizar sua ocorrência.');
+            window.location.href = 'mural.html';
+          }, 600);
+        } else if (usuario) {
+          setTimeout(() => {
+            alert('Ocorrência registrada com sucesso!');
+            window.location.href = 'perfil.html';
+          }, 600);
+        } else {
+          setTimeout(() => {
+            window.location.href = 'mural.html';
+          }, 600);
+        }
       }
+
     </script>
 
     <!-- SCRIPT DE ACESSIBILIDADE -->
@@ -415,7 +548,7 @@
           widgetPosition: {
             side: "right",
             right: isMobile ? "12px" : "14px",
-            bottom: isMobile ? "88px" : "92px",
+            bottom: isMobile ? "76px" : "92px",
           },
           colors: {
             primary: "#00205e",
@@ -425,9 +558,9 @@
             optionIcon: "#101a33",
           },
           button: {
-            size: isMobile ? "48px" : "54px",
+            size: isMobile ? "46px" : "54px",
             borderRadius: "100px",
-            iconSize: isMobile ? "26px" : "30px",
+            iconSize: isMobile ? "24px" : "30px",
             shadow: "0 0 0 3px #ffffff, 0 6px 16px rgba(0, 0, 0, 0.45)",
           },
         };
@@ -436,15 +569,15 @@
           if (!host) return;
           if (window.matchMedia("(max-width: 767px)").matches) {
             host.style.setProperty("position", "fixed", "important");
-            host.style.setProperty("bottom", "88px", "important");
+            host.style.setProperty("bottom", "76px", "important");
             host.style.setProperty("right", "12px", "important");
             host.style.setProperty("left", "auto", "important");
             host.style.setProperty("top", "auto", "important");
-            host.style.setProperty("z-index", "45", "important");
+            host.style.setProperty("z-index", "39", "important");
 
             if (btn) {
-              btn.style.setProperty("width", "48px", "important");
-              btn.style.setProperty("height", "48px", "important");
+              btn.style.setProperty("width", "46px", "important");
+              btn.style.setProperty("height", "46px", "important");
             }
           }
         }
@@ -560,66 +693,5 @@
 
     <!-- SCRIPT DO CHATBOT -->
     <script src="../js/chatbot.js"></script>
-
-    <footer class="rodape-escuro" data-raiz="../">
-      <div class="container rodape-escuro-grid">
-        <div class="rodape-marca-bloco">
-          <a href="../index.html" class="rodape-marca-topo">
-            <img
-              src="../img/logo.simples.voz.da.quebrada.png"
-              alt="Logo Voz da Quebrada"
-              class="rodape-logo-img"
-            />
-            <span class="rodape-marca-nome">Voz da Quebrada</span>
-          </a>
-          <p class="rodape-marca-frase">
-            O mural de notícias e ocorrências do seu bairro.
-          </p>
-        </div>
-
-        <div class="rodape-coluna">
-          <h3>Navegação</h3>
-          <ul class="rodape-links">
-            <li><a href="mural.html">Mural</a></li>
-            <li><a href="eventos.html">Eventos &amp; Divulgações</a></li>
-            <li><a href="perfil.html">Acompanhamento</a></li>
-            <li><a href="equipe.html">Sobre nós</a></li>
-            <li><a href="patrocinadores.html">Apoio</a></li>
-          </ul>
-        </div>
-
-        <div class="rodape-coluna">
-          <h3>Contato</h3>
-          <ul class="rodape-contato-lista">
-            <li>
-              <a href="mailto:contato@vozdaquebrada.com">
-                <i data-lucide="mail" class="w-4 h-4"></i>
-                <span>contato@vozdaquebrada.com</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://instagram.com/voz.daquebrada_"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i data-lucide="instagram" class="w-4 h-4"></i>
-                <span>@voz.daquebrada_</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="rodape-escuro-base">
-          <span>© 2026 - Voz da Quebrada</span>
-          <span
-            >Trabalho final · Grupo Voz da Quebrada - Instituto PROA -
-            Desenvolvimento Front-End.</span
-          >
-        </div>
-      </div>
-    </footer>
   </body>
 </html>

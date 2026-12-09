@@ -288,10 +288,73 @@
         }
       });
 
-      function renderMural() {
+      function usuarioPodeExcluirSemCodigo(ocorrencia, logado) {
+        if (!logado) return false;
+
+        const mesmoId =
+          ocorrencia.usuarioId &&
+          logado.id &&
+          String(ocorrencia.usuarioId) === String(logado.id);
+
+        const mesmoEmail =
+          ocorrencia.autorEmail &&
+          logado.email &&
+          String(ocorrencia.autorEmail).toLowerCase() ===
+            String(logado.email).toLowerCase();
+
+        return Boolean(mesmoId || mesmoEmail);
+      }
+
+      function excluirOcorrencia(idOcorrencia) {
+        const db = getBanco();
+        const index = db.ocorrencias.findIndex(
+          (o) => String(o.id) === String(idOcorrencia),
+        );
+        if (index === -1) return;
+
+        const ocorrencia = db.ocorrencias[index];
+        const logado =
+          typeof getUsuarioLogado === "function" ? getUsuarioLogado() : null;
+
+        if (usuarioPodeExcluirSemCodigo(ocorrencia, logado)) {
+          const ok = confirm(
+            `Deseja excluir a ocorrência "${ocorrencia.titulo}"?`,
+          );
+          if (!ok) return;
+        } else {
+          const codigoEsperado = String(
+            ocorrencia.codigoExclusao || ocorrencia.codigo || "",
+          )
+            .trim()
+            .toUpperCase();
+
+          if (!codigoEsperado) {
+            alert(
+              "Esta ocorrência não possui código de exclusão. Faça login na conta autora para tentar excluir.",
+            );
+            return;
+          }
+
+          const codigoDigitado = prompt(
+            "Para excluir esta ocorrência, digite o código (ex.: VB-1234):",
+          );
+          if (codigoDigitado === null) return;
+
+          if (codigoDigitado.trim().toUpperCase() !== codigoEsperado) {
+            alert("Código incorreto. A ocorrência não foi excluída.");
+            return;
+          }
+        }
+
+        db.ocorrencias.splice(index, 1);
+        setBanco(db);
+        renderMural();
+      }
+
+      async function renderMural() {
         popularFiltrosSelect();
 
-        const db = getBanco();
+        const db = await getBanco();
         const q = (document.getElementById("busca")?.value || "")
           .trim()
           .toLowerCase();
@@ -320,7 +383,7 @@
               <span class="selo">${esc(o.categoria)}</span>
               <span class="selo ${o.situacao === "Resolvida" ? "selo-preto" : "selo-vermelho"}">${esc(o.situacao)}</span>
               ${
-                o.contaVerificada && !o.anonimo
+                o.conta_verificada && !o.anonimo
                   ? `<span class="selo selo-vermelho selo-verificado">Conta verificada</span>`
                   : ""
               }
@@ -331,7 +394,16 @@
           </div>
           <div class="card-rodape">
             <span>${o.atualizacoes.length} atualizações</span>
-            <a href="javascript:void(0)" onclick="abrirModalOcorrencia('${o.id}', renderMural)" style="color:var(--vermelho);">Ver e atualizar</a>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <a href="javascript:void(0)" onclick="abrirModalOcorrencia('${o.id}', renderMural)" style="color:var(--vermelho);">Ver e atualizar</a>
+              <button
+                type="button"
+                onclick="excluirOcorrencia('${o.id}')"
+                style="background:none; border:none; padding:0; font:inherit; font-weight:700; color:#52525b; cursor:pointer;"
+              >
+                Excluir
+              </button>
+            </div>
           </div>
         </article>
       `,

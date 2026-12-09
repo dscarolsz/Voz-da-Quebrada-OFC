@@ -210,9 +210,72 @@
                   </div>
                   <button type="submit" class="btn btn-vermelho btn-cheio">Salvar atualização pelo código</button>
                 </form>
+
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--cinza-borda);">
+                  <h3 class="titulo" style="font-size:16px; text-transform:uppercase; margin-bottom:12px;">Comentários</h3>
+                  <div id="comentarios-codigo-${escAttr(oc.codigo)}" style="display:grid; gap:8px; margin-bottom:12px;">
+                    ${renderComentariosCodigo(oc.comentarios)}
+                  </div>
+                  <form onsubmit="adicionarComentarioPorCodigo(event, '${escAttr(oc.codigo)}')" style="padding-top:14px; border-top:1px solid var(--cinza-borda);">
+                    <p class="kicker" style="color:#09090b; margin-bottom:8px;">Deixe um comentário</p>
+                    <div class="campo-grupo">
+                      <input name="autor" placeholder="Seu nome (opcional)" />
+                    </div>
+                    <div class="campo-grupo">
+                      <textarea name="texto" rows="2" required placeholder="Escreva seu comentário..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-vermelho btn-cheio">Enviar comentário</button>
+                  </form>
+                </div>
               </div>
             </div>
           `;
+        }
+
+        function renderComentariosCodigo(comentarios) {
+          const lista = Array.isArray(comentarios) ? comentarios : [];
+          if (lista.length === 0) {
+            return `<p class="subtitulo" style="font-size:12px; color:#52525b;">Nenhum comentário ainda. Seja o primeiro a comentar.</p>`;
+          }
+          return lista
+            .map(
+              (c) => `
+              <div style="background:#ffffff; border:1px solid var(--cinza-borda); padding:10px 12px; font-size:13px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--cinza-texto); margin-bottom:4px;">
+                  <span>${esc(c.autor)}</span>
+                  <span>${esc(c.data)}</span>
+                </div>
+                <p style="margin:0; color:var(--preto);">${esc(c.texto)}</p>
+              </div>
+            `,
+            )
+            .join('');
+        }
+
+        function adicionarComentarioPorCodigo(e, codigo) {
+          e.preventDefault();
+          const alvo = String(codigo || '').trim().toUpperCase();
+          const fd = new FormData(e.target);
+          const texto = (fd.get('texto') || '').toString().trim();
+          if (!texto || !alvo) return;
+
+          const db = getBanco();
+          const oc = (db.ocorrencias || []).find(
+            (item) => String(item.codigo || '').trim().toUpperCase() === alvo,
+          );
+          if (!oc) return;
+
+          oc.comentarios = Array.isArray(oc.comentarios) ? oc.comentarios : [];
+          oc.comentarios.push({
+            autor: (fd.get('autor') || '').toString().trim() || 'Morador(a)',
+            texto,
+            data: new Date().toLocaleDateString('pt-BR'),
+          });
+
+          setBanco(db);
+          codigoConsultadoAtual = alvo;
+          renderPerfil();
+          e.target.reset();
         }
 
         return `
@@ -325,7 +388,7 @@
                   <div>
                     <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
                       <div>
-                        ${oc.codigo ? `<span class="selo selo-preto">${esc(oc.codigo)}</span>` : ""}
+                        ${oc.codigo && oc.anonimo ? `<span class="selo selo-preto">${esc(oc.codigo)}</span>` : ""}
                         <span class="selo">${esc(oc.categoria)}</span>
                         <span class="selo selo-vermelho">${esc(oc.situacao)}</span>
                       </div>
