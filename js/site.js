@@ -412,3 +412,38 @@ function escAttr(v) {
 
 aplicarAcessibilidade();
 if (window.lucide) lucide.createIcons();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('btnRegistrarToggle');
+  const wrapper = toggleBtn?.closest('.nav-center-wrapper');
+  const speedDial = document.getElementById('navSpeedDial');
+
+  if (!toggleBtn || !wrapper || !speedDial) return;
+
+  const toggleMenu = (forceState) => {
+    const isOpen = forceState !== undefined ? forceState : !wrapper.classList.contains('active');
+    wrapper.classList.toggle('active', isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    speedDial.setAttribute('aria-hidden', String(!isOpen));
+  };
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  // Fecha ao clicar fora do menu
+  document.addEventListener('click', (e) => {
+    if (!wrapper.contains(e.target) && wrapper.classList.contains('active')) {
+      toggleMenu(false);
+    }
+  });
+
+  // Fecha ao pressionar Esc (acessibilidade)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && wrapper.classList.contains('active')) {
+      toggleMenu(false);
+      toggleBtn.focus();
+    }
+  });
+});

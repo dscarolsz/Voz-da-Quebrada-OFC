@@ -150,10 +150,32 @@
       <a href="pages/eventos.html"
         ><i data-lucide="calendar"></i><span>Eventos</span></a
       >
-      <a href="pages/registrar.html"
-        ><span class="btn-mais"><i data-lucide="plus"></i></span
-        ><span>Registrar</span></a
-      >
+
+      <div class="nav-mobile-registrar-grupo">
+        <div class="nav-mobile-atalhos" id="navMobileAtalhos" aria-hidden="true">
+          <a href="pages/perfil.html" class="nav-mobile-atalho">
+            <i data-lucide="search"></i>
+            <span>Acompanhamento</span>
+          </a>
+          <a href="pages/registrar.html" class="nav-mobile-atalho destaque">
+            <i data-lucide="file-plus-2"></i>
+            <span>Nova ocorrência</span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="nav-mobile-registrar-btn"
+          id="btnRegistrarMobile"
+          aria-expanded="false"
+          aria-controls="navMobileAtalhos"
+          aria-label="Abrir opções de Acompanhamento ou Registrar ocorrência"
+        >
+          <span class="btn-mais"><i data-lucide="plus"></i></span>
+          <span>Registrar</span>
+        </button>
+      </div>
+
       <a href="pages/equipe.html"
         ><i data-lucide="users"></i><span>Equipe</span></a
       >
@@ -185,6 +207,43 @@
       document.getElementById("stat-resolvidas").textContent = fmt(resolvidas);
       document.getElementById("stat-moradores").textContent = fmt(moradores);
       if (window.lucide) lucide.createIcons();
+    </script>
+    <script>
+      (() => {
+        const grupo = document.querySelector(".nav-mobile-registrar-grupo");
+        const botao = document.getElementById("btnRegistrarMobile");
+        const menu = document.getElementById("navMobileAtalhos");
+
+        if (!grupo || !botao || !menu) return;
+
+        function alternarMenu(estado) {
+          const aberto =
+            typeof estado === "boolean"
+              ? estado
+              : !grupo.classList.contains("aberto");
+          grupo.classList.toggle("aberto", aberto);
+          botao.setAttribute("aria-expanded", String(aberto));
+          menu.setAttribute("aria-hidden", String(!aberto));
+        }
+
+        botao.addEventListener("click", (e) => {
+          e.stopPropagation();
+          alternarMenu();
+        });
+
+        document.addEventListener("click", (e) => {
+          if (grupo.classList.contains("aberto") && !grupo.contains(e.target)) {
+            alternarMenu(false);
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && grupo.classList.contains("aberto")) {
+            alternarMenu(false);
+            botao.focus();
+          }
+        });
+      })();
     </script>
 
     <!-- SCRIPT DE ACESSIBILIDADE -->
