@@ -142,7 +142,8 @@
 
         <div class="campo-grupo">
           <label>Foto ou vídeo (opcional)</label>
-          <input name="imagem" type="text" placeholder="Link da imagem ou cole o endereço..." />
+          <input name="imagem" type="file" accept="image/*,video/*" />
+          <div id="preview-imagem" style="margin-top:8px; max-width:200px; max-height:200px; border:1px dashed #a1a1aa; border-radius:6px; overflow:hidden; display:none;"></div>
         </div>
 
         <div class="campo-grupo" style="display:flex; align-items:center; gap:10px;">
@@ -486,6 +487,32 @@
         return 'VB-' + Math.floor(1000 + Math.random() * 9000);
       }
 
+      let imagemDataUrl = '';
+      const inputImagem = document.querySelector('input[name="imagem"]');
+      const preview = document.getElementById('preview-imagem');
+      if (inputImagem) {
+        inputImagem.addEventListener('change', function () {
+          const file = this.files && this.files[0];
+          if (!file) {
+            imagemDataUrl = '';
+            preview.style.display = 'none';
+            preview.innerHTML = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            imagemDataUrl = evt.target.result;
+            preview.style.display = 'block';
+            if (file.type.startsWith('image/')) {
+              preview.innerHTML = '<img src="' + imagemDataUrl + '" alt="Preview" style="width:100%; height:100%; object-fit:cover;" />';
+            } else {
+              preview.innerHTML = '<video src="' + imagemDataUrl + '" controls style="width:100%; height:100%; object-fit:cover;"></video>';
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       function registrarOcorrencia(e) {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -499,7 +526,7 @@
           categoria: (fd.get('categoria') || '').toString().trim(),
           local: (fd.get('local') || '').toString().trim(),
           descricao: (fd.get('descricao') || '').toString().trim(),
-          imagem: (fd.get('imagem') || '').toString().trim() || '',
+          imagem: imagemDataUrl || '',
           anonimo: Boolean(anonimo),
           situacao: 'Aberta',
           atualizacoes: [],
@@ -523,6 +550,7 @@
         db.ocorrencias = Array.isArray(db.ocorrencias) ? db.ocorrencias : [];
         db.ocorrencias.push(nova);
         setBanco(db);
+        imagemDataUrl = '';
 
         const msg = document.getElementById('msg-registro');
         if (msg) msg.style.display = 'block';
