@@ -466,3 +466,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+(() => {
+  const grupo = document.querySelector('.nav-mobile-registrar-grupo');
+  const botao = document.getElementById('btnRegistrarMobile');
+  const menu = document.getElementById('navMobileAtalhos');
+
+  if (!grupo || !botao || !menu) return;
+
+  function alternarMenu(estado) {
+    const aberto =
+      typeof estado === 'boolean'
+        ? estado
+        : !grupo.classList.contains('aberto');
+    grupo.classList.toggle('aberto', aberto);
+    botao.setAttribute('aria-expanded', String(aberto));
+    menu.setAttribute('aria-hidden', String(!aberto));
+  }
+
+  botao.addEventListener('click', (e) => {
+    e.stopPropagation();
+    alternarMenu();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (grupo.classList.contains('aberto') && !grupo.contains(e.target)) {
+      alternarMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && grupo.classList.contains('aberto')) {
+      alternarMenu(false);
+      botao.focus();
+    }
+  });
+})();
