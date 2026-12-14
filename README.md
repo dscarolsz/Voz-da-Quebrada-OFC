@@ -14,3 +14,9 @@ Mural comunitário desenvolvido para conectar moradores, dar visibilidade às oc
 - HTML5, CSS3, JavaScript e Python
 - Layout responsivo (desktop e navegação mobile)
 - Ferramentas de acessibilidade (VLibras e widget de acessibilidade)
+
+## © Direitos Autorais
+
+O Voz da Quebrada é um projeto autoral protegido por direitos autorais. Seu código-fonte está disponível publicamente para fins de estudo e aprendizado, mas sua reprodução, modificação, redistribuição ou utilização comercial não são permitidas sem autorização prévia dos respectivos titulares.
+
+Consulte o arquivo [LICENSE](LICENSE) para conhecer os termos completos de utilização.
