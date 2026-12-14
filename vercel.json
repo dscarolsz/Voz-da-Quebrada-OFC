@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "pages/*.html", "use": "@vercel/static" },
+    { "src": "js/*", "use": "@vercel/static" },
+    { "src": "styles/*", "use": "@vercel/static" },
+    { "src": "img/*", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(.*\\.(html|css|js|png|jpg|jpeg|gif|svg|ico))", "dest": "/$1" },
+    { "src": "/pages/(.*)", "dest": "/pages/$1" }
+  ]
+}
