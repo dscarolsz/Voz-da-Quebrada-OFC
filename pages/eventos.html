@@ -39,12 +39,46 @@
           <a href="patrocinadores.html">Apoio</a>
         </nav>
 
-        <div class="acoes">
-          <a href="login.html" class="btn">Entrar</a>
-          <a href="registrar.html" class="btn btn-vermelho"
-            >Registrar Ocorrência</a
-          >
+    <nav class="nav-mobile" aria-label="Atalhos inferiores">
+      <a href="pages/mural.html"
+        ><i data-lucide="clipboard-list"></i><span>Mural</span></a
+      >
+      <a href="pages/eventos.html"
+        ><i data-lucide="calendar"></i><span>Eventos</span></a
+      >
+
+      <div class="nav-mobile-registrar-grupo">
+        <div class="nav-mobile-atalhos" id="navMobileAtalhos" aria-hidden="true">
+          <a href="pages/perfil.html" class="nav-mobile-atalho">
+            <i data-lucide="search"></i>
+            <span>Acompanhamento</span>
+          </a>
+          <a href="pages/registrar.html" class="nav-mobile-atalho destaque">
+            <i data-lucide="file-plus-2"></i>
+            <span>Nova ocorrência</span>
+          </a>
         </div>
+
+        <button
+          type="button"
+          class="nav-mobile-registrar-btn"
+          id="btnRegistrarMobile"
+          aria-expanded="false"
+          aria-controls="navMobileAtalhos"
+          aria-label="Abrir opções de Acompanhamento ou Registrar ocorrência"
+        >
+          <span class="btn-mais"><i data-lucide="plus"></i></span>
+          <span>Registrar</span>
+        </button>
+      </div>
+
+      <a href="pages/equipe.html"
+        ><i data-lucide="users"></i><span>Equipe</span></a
+      >
+      <a href="pages/patrocinadores.html"
+        ><i data-lucide="heart"></i><span>Apoio</span></a
+      >
+    </nav>
       </div>
     </header>
 

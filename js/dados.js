@@ -103,7 +103,7 @@ const DADOS_INICIAIS = {
     {
       nome: "Kaique Aleixo",
       nivel: "Patrocinador Ouro",
-      descricao: "Patrocinador Ouro e ajuda a manter o site no ar.",
+      descricao: "Patrocinador Ouro que apoia o Voz da Quebrada e acredita na importância de dar visibilidade às demandas e novidades da comunidade.",
       foto: "../img/foto-kaique-aleixo.png"
     }
   ]
