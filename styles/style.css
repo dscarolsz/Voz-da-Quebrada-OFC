@@ -1790,3 +1790,19 @@ body.reduce-motion .btn-policia::after {
     border-color: var(--preto);
   }
 }
+
+/* Modal de ocorrência — reduzir tamanho para a imagem ficar visível */
+#modal-ocorrencia-box {
+  max-width: 520px !important;
+  width: 92% !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  margin: 32px auto !important;
+}
+
+#modal-ocorrencia-box img {
+  max-height: 240px !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  border: 1px solid #d4d4d8 !important;
+}
