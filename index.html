@@ -143,47 +143,6 @@
       </div>
     </footer>
 
-    <nav class="nav-mobile" aria-label="Atalhos inferiores">
-      <a href="pages/mural.html"
-        ><i data-lucide="clipboard-list"></i><span>Mural</span></a
-      >
-      <a href="pages/eventos.html"
-        ><i data-lucide="calendar"></i><span>Eventos</span></a
-      >
-
-      <div class="nav-mobile-registrar-grupo">
-        <div class="nav-mobile-atalhos" id="navMobileAtalhos" aria-hidden="true">
-          <a href="pages/perfil.html" class="nav-mobile-atalho">
-            <i data-lucide="search"></i>
-            <span>Acompanhamento</span>
-          </a>
-          <a href="pages/registrar.html" class="nav-mobile-atalho destaque">
-            <i data-lucide="file-plus-2"></i>
-            <span>Nova ocorrência</span>
-          </a>
-        </div>
-
-        <button
-          type="button"
-          class="nav-mobile-registrar-btn"
-          id="btnRegistrarMobile"
-          aria-expanded="false"
-          aria-controls="navMobileAtalhos"
-          aria-label="Abrir opções de Acompanhamento ou Registrar ocorrência"
-        >
-          <span class="btn-mais"><i data-lucide="plus"></i></span>
-          <span>Registrar</span>
-        </button>
-      </div>
-
-      <a href="pages/equipe.html"
-        ><i data-lucide="users"></i><span>Equipe</span></a
-      >
-      <a href="pages/patrocinadores.html"
-        ><i data-lucide="heart"></i><span>Apoio</span></a
-      >
-    </nav>
-
     <div vw class="enabled">
       <div vw-access-button class="active"></div>
       <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
@@ -206,44 +165,6 @@
       document.getElementById("stat-registradas").textContent = fmt(total);
       document.getElementById("stat-resolvidas").textContent = fmt(resolvidas);
       document.getElementById("stat-moradores").textContent = fmt(moradores);
-      if (window.lucide) lucide.createIcons();
-    </script>
-    <script>
-      (() => {
-        const grupo = document.querySelector(".nav-mobile-registrar-grupo");
-        const botao = document.getElementById("btnRegistrarMobile");
-        const menu = document.getElementById("navMobileAtalhos");
-
-        if (!grupo || !botao || !menu) return;
-
-        function alternarMenu(estado) {
-          const aberto =
-            typeof estado === "boolean"
-              ? estado
-              : !grupo.classList.contains("aberto");
-          grupo.classList.toggle("aberto", aberto);
-          botao.setAttribute("aria-expanded", String(aberto));
-          menu.setAttribute("aria-hidden", String(!aberto));
-        }
-
-        botao.addEventListener("click", (e) => {
-          e.stopPropagation();
-          alternarMenu();
-        });
-
-        document.addEventListener("click", (e) => {
-          if (grupo.classList.contains("aberto") && !grupo.contains(e.target)) {
-            alternarMenu(false);
-          }
-        });
-
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && grupo.classList.contains("aberto")) {
-            alternarMenu(false);
-            botao.focus();
-          }
-        });
-      })();
     </script>
 
     <!-- SCRIPT DE ACESSIBILIDADE -->
@@ -440,6 +361,7 @@
     <!-- Container principal do Chatbot -->
     <div class="chatbot-container">
       <button
+        type="button"
         id="chatbot-toggle"
         class="chatbot-toggle"
         aria-label="Abrir chat"
@@ -454,6 +376,7 @@
             <h4>Assistente Virtual</h4>
           </div>
           <button
+            type="button"
             id="chatbot-close"
             class="chatbot-close"
             aria-label="Fechar chat"
@@ -470,11 +393,13 @@
         </div>
 
         <div id="chatbot-options" class="chatbot-options">
-          <button class="option-btn" data-question="registrar">
+          <button type="button" class="option-btn" data-question="registrar">
             Como registrar?
           </button>
-          <button class="option-btn" data-question="mural">Ver o mural</button>
-          <button class="option-btn" data-question="emergencia">
+          <button type="button" class="option-btn" data-question="mural">
+            Ver o mural
+          </button>
+          <button type="button" class="option-btn" data-question="emergencia">
             Emergência 190
           </button>
           <button type="button" class="option-btn" data-question="ir equipe">
@@ -496,5 +421,78 @@
     </div>
 
     <script src="js/chatbot.js"></script>
+
+    <nav class="nav-mobile" aria-label="Atalhos inferiores">
+      <a href="pages/mural.html"
+        ><i data-lucide="clipboard-list"></i><span>Mural</span></a
+      >
+      <a href="pages/eventos.html"
+        ><i data-lucide="calendar"></i><span>Eventos</span></a
+      >
+
+      <div class="nav-mobile-registrar-grupo" id="navMobileRegistrarGrupo">
+        <div class="nav-mobile-atalhos" id="navMobileAtalhos" aria-hidden="true">
+          <a href="pages/perfil.html" class="nav-mobile-atalho">
+            <i data-lucide="search"></i>
+            <span>Acompanhamento</span>
+          </a>
+          <a href="pages/registrar.html" class="nav-mobile-atalho destaque">
+            <i data-lucide="file-plus-2"></i>
+            <span>Nova ocorrência</span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="nav-mobile-registrar-btn"
+          id="btnRegistrarMobile"
+          aria-expanded="false"
+          aria-controls="navMobileAtalhos"
+          aria-label="Abrir opções de Acompanhamento ou Registrar ocorrência"
+        >
+          <span class="btn-mais"><i data-lucide="plus"></i></span>
+          <span>Registrar</span>
+        </button>
+      </div>
+
+      <a href="pages/equipe.html"
+        ><i data-lucide="users"></i><span>Equipe</span></a
+      >
+      <a href="pages/patrocinadores.html"
+        ><i data-lucide="heart"></i><span>Apoio</span></a
+      >
+    </nav>
+
+    <script>
+      if (window.lucide) lucide.createIcons();
+
+      (function () {
+        const grupo = document.getElementById("navMobileRegistrarGrupo");
+        const btnRegistrar = document.getElementById("btnRegistrarMobile");
+        const atalhos = document.getElementById("navMobileAtalhos");
+        if (!grupo || !btnRegistrar || !atalhos) return;
+        if (btnRegistrar.dataset.boundAcompanhamento) return;
+        btnRegistrar.dataset.boundAcompanhamento = "true";
+
+        function setEstado(aberto) {
+          grupo.classList.toggle("aberto", aberto);
+          atalhos.classList.toggle("aberto", aberto);
+          btnRegistrar.setAttribute("aria-expanded", String(aberto));
+          atalhos.setAttribute("aria-hidden", String(!aberto));
+        }
+
+        btnRegistrar.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          setEstado(!grupo.classList.contains("aberto"));
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!e.target.closest("#navMobileRegistrarGrupo")) {
+            setEstado(false);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

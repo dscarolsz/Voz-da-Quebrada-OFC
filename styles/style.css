@@ -1461,10 +1461,12 @@ textarea {
   transform: scale(0.94);
 }
 
-.nav-mobile a svg {
+.nav-mobile svg {
   width: 20px;
   height: 20px;
+  stroke: currentColor;
   stroke-width: 2.1;
+  flex-shrink: 0;
   transition:
     transform 0.18s ease,
     color 0.18s ease;
@@ -1511,7 +1513,7 @@ textarea {
   border: 3px solid var(--branco);
   box-shadow: 0 6px 14px rgba(185, 28, 28, 0.35);
   transition:
-    transform 0.16s ease,
+    transform 0.22s ease,
     box-shadow 0.16s ease;
 }
 
@@ -1524,6 +1526,8 @@ textarea {
 .nav-mobile .btn-mais svg {
   width: 22px;
   height: 22px;
+  color: var(--branco);
+  stroke: currentColor;
   stroke-width: 2.5;
 }
 
@@ -1623,10 +1627,6 @@ textarea {
   cursor: pointer;
 }
 
-.nav-mobile .btn-mais {
-  transition: transform 0.22s ease;
-}
-
 .nav-mobile .nav-mobile-registrar-grupo.aberto .btn-mais {
   transform: rotate(45deg);
 }
@@ -1643,10 +1643,14 @@ textarea {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.22s ease,
+    visibility 0.2s ease;
 }
 
-.nav-mobile .nav-mobile-registrar-grupo.aberto .nav-mobile-atalhos {
+.nav-mobile .nav-mobile-registrar-grupo.aberto .nav-mobile-atalhos,
+.nav-mobile .nav-mobile-atalhos.aberto {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -1677,6 +1681,8 @@ textarea {
 .nav-mobile .nav-mobile-atalho svg {
   width: 16px;
   height: 16px;
+  color: #ffffff;
+  stroke: currentColor;
   flex-shrink: 0;
 }
 
