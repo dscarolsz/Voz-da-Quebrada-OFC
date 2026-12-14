@@ -338,11 +338,30 @@ function salvarAtualizacaoModal(e, id) {
   const oc = db.ocorrencias.find(item => item.id === id);
   if (!oc) return;
 
+  const logado = getUsuarioLogado();
+  const ehAutor = logado && (
+    String(oc.usuarioId || '') === String(logado.id) ||
+    String(oc.autorEmail || '').toLowerCase() === String(logado.email || '').toLowerCase()
+  );
+
+  if (!ehAutor) {
+    const codigoEsperado = String(oc.codigoExclusao || oc.codigo || '').trim().toUpperCase();
+    if (!codigoEsperado) {
+      alert('Só o autor da ocorrência pode atualizá-la. Faça login na conta autora.');
+      return;
+    }
+    const codigoDigitado = prompt('Informe o código da ocorrência (ex.: VB-1234) para atualizar:');
+    if (codigoDigitado === null) return;
+    if (codigoDigitado.trim().toUpperCase() !== codigoEsperado) {
+      alert('Código incorreto. A ocorrência não foi atualizada.');
+      return;
+    }
+  }
+
   const fd = new FormData(e.target);
   const texto = (fd.get('texto') || '').toString().trim();
   if (!texto) return;
 
-  const logado = getUsuarioLogado();
   oc.situacao = fd.get('situacao').toString();
   oc.atualizacoes = Array.isArray(oc.atualizacoes) ? oc.atualizacoes : [];
   oc.atualizacoes.push({
